@@ -1,0 +1,16 @@
+{
+  "id": "04",
+  "title": "Old worker resumes after ownership transfer",
+  "policy": "fenced_lease",
+  "hooks": ["delay_past_lease"],
+  "steps": [
+    "Pause A while it owns a lease. Wait for expiration and verify B has acquired ownership.",
+    "Resume A and attempt both renewal and a local commit with A's original token.",
+    "Read the owner and durable state independently."
+  ],
+  "checks": [
+    "The stale renewal is rejected and B's ownership remains intact.",
+    "At least one stale commit was rejected. Zero stale commits succeeded.",
+    "B can complete the local work with its valid lease."
+  ]
+}

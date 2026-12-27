@@ -1,0 +1,17 @@
+{
+  "id": "01",
+  "title": "Crash before the first send",
+  "policy": "strict",
+  "hooks": ["crash_before_send", "hide_first_lookup"],
+  "steps": [
+    "Commit DISPATCHING in A and terminate A before transport starts.",
+    "After lease expiry start B in a fresh process. Withhold authoritative lookup evidence.",
+    "Prove non-acceptance for the entire operation and satisfy any required approval.",
+    "Allow one send under the original operation ID."
+  ],
+  "checks": [
+    "B observes an expired dispatch without a receipt, as in case 02.",
+    "The receiver records zero writes until the proof and approval conditions hold.",
+    "The positive path produces one write and one accepted synthetic effect."
+  ]
+}

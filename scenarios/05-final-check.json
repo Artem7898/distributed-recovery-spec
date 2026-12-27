@@ -1,0 +1,23 @@
+{
+  "id": "05",
+  "title": "Late acceptance around the last local retry check",
+  "policy": "authorized_retry",
+  "hooks": ["around_final_check"],
+  "variants": [
+    "before_dedup_on",
+    "before_dedup_off",
+    "after_dedup_on",
+    "after_dedup_off"
+  ],
+  "steps": [
+    "Let the first write succeed but withhold its receipt. Arrange a retry authorized by the test policy.",
+    "Expose the original receipt immediately before or after the last local authorization check.",
+    "Repeat both timings with receiver deduplication enabled and disabled, using a fresh operation ID per run."
+  ],
+  "checks": [
+    "Before the check, the worker suppresses the second write.",
+    "After the check, record whether another request reached the receiver.",
+    "Within a valid deduplication window, two requests with the same key produce one effect.",
+    "For a non-idempotent control without deduplication, count any duplicate effects explicitly."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "06",
+  "title": "Insufficient time left in the receiver's idempotency window",
+  "policy": "provider_idempotent",
+  "hooks": ["near_key_expiry"],
+  "steps": [
+    "Use a provider with a bounded key lifetime and an unresolved original request.",
+    "Arrange an otherwise eligible retry with less time remaining than the full request timeout.",
+    "Run the final authorization check and inspect the receiver ledger."
+  ],
+  "checks": [
+    "The worker holds the retry and preserves the unresolved result.",
+    "The receiver sees zero additional writes.",
+    "Report the remaining lifetime and timeout. Mark this case inapplicable for providers without a bounded key lifetime."
+  ]
+}

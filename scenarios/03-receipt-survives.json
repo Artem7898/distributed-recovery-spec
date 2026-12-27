@@ -1,0 +1,16 @@
+{
+  "id": "03",
+  "title": "Receipt survives lease loss before the local checkpoint",
+  "policy": "receipt_reuse",
+  "hooks": ["delay_past_lease"],
+  "steps": [
+    "Let A persist the receiver receipt and pause A before its final local checkpoint.",
+    "Expire the lease and start B with a fresh connection to the durable store.",
+    "Let B reuse the receipt. Resume A and attempt a stale completion."
+  ],
+  "checks": [
+    "B can read the original receipt independently of A's process memory.",
+    "No additional external write occurs and the local work completes once.",
+    "A's stale completion cannot change the result."
+  ]
+}

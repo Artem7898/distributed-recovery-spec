@@ -1,0 +1,16 @@
+{
+  "id": "02",
+  "title": "Crash after acceptance before local receipt persistence",
+  "policy": "strict",
+  "hooks": ["accept_then_crash", "hide_first_lookup"],
+  "steps": [
+    "Commit DISPATCHING in A. Let the receiver commit a single effect and withhold its response.",
+    "Terminate A before it stores the receipt. Start B after lease expiry in a fresh process.",
+    "Hide the first lookup result, then reveal the original receipt."
+  ],
+  "checks": [
+    "B sees the same local evidence as in case 01 and does not issue another write.",
+    "B recovers the original receipt under the original operation ID.",
+    "The receiver records one write and one accepted effect across both workers."
+  ]
+}
