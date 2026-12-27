@@ -1,0 +1,27 @@
+{
+  "status": "template",
+  "case_id": null,
+  "variant": null,
+  "implementation": null,
+  "revision": null,
+  "storage_backend": null,
+  "policy": null,
+  "failure_point": null,
+  "operation_id": null,
+  "receiver": {
+    "deduplication_enabled": null,
+    "key_lifetime_ms": null,
+    "request_timeout_ms": null,
+    "lookup_budget": null
+  },
+  "outbound_writes": null,
+  "distinct_accepted_effects": null,
+  "reconciliation_attempts": null,
+  "rejected_stale_worker_commits": null,
+  "successful_stale_worker_commits": null,
+  "stale_renewal_rejected": null,
+  "final_durable_state": null,
+  "provider_dependent_guarantees": [],
+  "evidence": [],
+  "limitations": []
+}
